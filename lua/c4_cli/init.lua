@@ -26,7 +26,7 @@ local actions = {
 	{
 		key = "s",
 		desc = "Library: Save Compiled",
-		cmd = "c4-cli library save-compiled --project . ./build/ --overwrite -v",
+		cmd = "c4-cli library save-compiled --project . ./build/ --overwrite --verbose",
 	},
 	{
 		key = "S",

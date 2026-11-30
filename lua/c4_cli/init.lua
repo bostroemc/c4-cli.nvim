@@ -26,12 +26,12 @@ local actions = {
 	{
 		key = "s",
 		desc = "Library: Save Compiled",
-		cmd = "c4-cli library save-compiled --project . ./build/ --overwrite --verbose",
+		cmd = "c4-cli library save-compiled --project . ./build/ --overwrite",
 	},
 	{
 		key = "S",
 		desc = "Library: Save Compiled with documentation",
-		cmd = "c4-cli library save-compiled --project . ./build/ --include-libdoc ./doc.lmd --overwrite -v",
+		cmd = "c4-cli library save-compiled --project . ./build/ --include-libdoc ./doc.lmd --overwrite",
 	},
 	-- { key = "p", desc = "Library: Pack Source", cmd = "c4-cli library pack " .. lib_path .. " ./build " },
 	{ key = "p", desc = "Library: Pack Source", cmd = "c4-cli library pack . ../build/ " },

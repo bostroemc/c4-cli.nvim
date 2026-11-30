@@ -23,11 +23,15 @@ end
 -- c4-cli menu/shortcuts   See https://content.helpme-codesys.com/en/CODESYS%204/_c4_commandline_c4_cli_library.html
 local actions = {
 	{ key = "c", desc = "Bootapp: Compile", cmd = "c4-cli bootapp compile" },
-	{ key = "s", desc = "Library: Save Compiled", cmd = "c4-cli library save-compiled . ./build/ --overwrite -v" },
+	{
+		key = "s",
+		desc = "Library: Save Compiled",
+		cmd = "c4-cli library save-compiled --project . ./build/ --overwrite -v",
+	},
 	{
 		key = "S",
 		desc = "Library: Save Compiled with documentation",
-		cmd = "c4-cli library save-compiled . ./build/ --include-libdoc ./doc.lmd --overwrite -v",
+		cmd = "c4-cli library save-compiled --project . ./build/ --include-libdoc ./doc.lmd --overwrite -v",
 	},
 	-- { key = "p", desc = "Library: Pack Source", cmd = "c4-cli library pack " .. lib_path .. " ./build " },
 	{ key = "p", desc = "Library: Pack Source", cmd = "c4-cli library pack . ../build/ " },

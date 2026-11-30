@@ -38,7 +38,7 @@ local actions = {
 	-- { key = "r", desc = "Dependencies: Restore", cmd = "c4-cli library restore" },
 	{
 		key = "i",
-		desc = "Dependencies: Install",
+		desc = "Library: Install",
 		-- cmd = "c4-cli library install ./build/ --recursive --repository C:\\Users\\cpbos\\AppData\\Local\\CODESYS-4\\managed-libraries --overwrite",
 		cmd = "c4-cli library install ./build/ --recursive --repository %LOCALAPPDATA%\\CODESYS-4\\managed-libraries --overwrite",
 	},
@@ -46,7 +46,7 @@ local actions = {
 	-- { key = "x", desc = "Controller: Reset", cmd = "c4-cli reset" },
 	{ key = "l", desc = "Library: List references", cmd = "c4-cli library list" },
 	{ key = "v", desc = "Version", cmd = "c4-cli version --verbose " },
-	{ key = "a", desc = "About", cmd = "c4-cli about --verbose --help " },
+	{ key = "a", desc = "About", cmd = "c4-cli about " },
 }
 
 local function resolve_codesys_file(raw_path)

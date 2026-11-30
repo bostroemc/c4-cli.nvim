@@ -39,7 +39,7 @@ local actions = {
 	{
 		key = "i",
 		desc = "Dependencies: Install",
-		cmd = "c4-cli library install C:\\Users\\cpbos\\AppData\\Local\\CODESYS-4\\managed-libraries --all ./build/ --overwrite",
+		cmd = "c4-cli library install --repository C:\\Users\\cpbos\\AppData\\Local\\CODESYS-4\\managed-libraries --all ./build/ --overwrite",
 	},
 	-- { key = "k", desc = "Dependencies: Check", cmd = "c4-cli library check" },
 	-- { key = "x", desc = "Controller: Reset", cmd = "c4-cli reset" },

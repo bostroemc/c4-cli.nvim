@@ -177,11 +177,26 @@ function M.open()
 	vim.bo[temp_buf].filetype = "c4-menu"
 
 	local lines = { " CODESYS 4 Actions ", "" }
+	local highlights = {}
+	local ns = vim.api.nvim_create_namespace("c4_cli_highlight")
+
 	local max_width = #lines[1]
 
-	for _, item in ipairs(actions) do
-		local line = string.format("  [%s]  %s", item.key, item.desc)
+	for i, item in ipairs(actions) do
+		local prefix = " "
+		local key_part = string.format("[%s]", item.key)
+		local sep = " "
+		local line = prefix .. key_part .. sep .. item.desc
+
+		-- local line = string.format("  [%s]  %s", item.key, item.desc)
 		table.insert(lines, line)
+		table.insert(highlights, {
+			line = i - 1,
+			key_start = #prefix,
+			key_end = #prefix + #key_part,
+			desc_start = #prefix + #key_part + #sep,
+		})
+
 		if #line > max_width then
 			max_width = #line
 		end
@@ -190,14 +205,24 @@ function M.open()
 	table.insert(lines, "  [q] Close")
 
 	vim.api.nvim_buf_set_lines(temp_buf, 0, -1, false, lines)
+	for _, hl in ipairs(highlights) do
+		vim.api.nvim_buf_set_extmark(buf, ns, hl.line, hl.key_start, {
+			end_col = hl.key_end,
+			hl_group = "Special",
+		})
+		vim.api.nvim_buf_set_extmark(buf, ns, hl.line, hl.desc_start, {
+			end_col = #lines[hl.line + 1],
+			hl_group = "Normal",
+		})
+	end
 
 	-- Test highlight
-	local ns = vim.api.nvim_create_namespace("simple_highlight")
-	vim.api.nvim_buf_set_lines(temp_buf, 0, -1, false, { "Hello World" })
-	vim.api.nvim_buf_set_extmark(temp_buf, ns, 0, 6, {
-		end_col = 11,
-		hl_group = "Title",
-	})
+	-- local ns = vim.api.nvim_create_namespace("simple_highlight")
+	-- vim.api.nvim_buf_set_lines(temp_buf, 0, -1, false, { "Hello World" })
+	-- vim.api.nvim_buf_set_extmark(temp_buf, ns, 0, 6, {
+	-- 	end_col = 11,
+	-- 	hl_group = "Title",
+	-- })
 	-- Test highlight end
 
 	vim.bo[temp_buf].modifiable = false

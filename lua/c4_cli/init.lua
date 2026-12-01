@@ -181,7 +181,8 @@ function M.open()
 	local highlights = {}
 	local ns = vim.api.nvim_create_namespace("c4_cli_highlight")
 
-	local max_width = #lines[1]
+	-- local max_width = #lines[1]
+	local max_width = 0
 
 	for i, item in ipairs(actions) do
 		local prefix = " "

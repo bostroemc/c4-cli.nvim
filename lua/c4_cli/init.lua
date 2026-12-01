@@ -213,9 +213,13 @@ function M.open()
 			end_col = hl.key_end,
 			hl_group = "Special",
 		})
+		vim.api.nvim_buf_set_extmark(temp_buf, ns, hl.line, hl.key_end + 1, {
+			end_col = hl.key_end + 3,
+			hl_group = "Normal",
+		})
 		vim.api.nvim_buf_set_extmark(temp_buf, ns, hl.line, hl.desc_start, {
 			end_col = #lines[hl.line + 1],
-			hl_group = "Title",
+			hl_group = "DiagnosticWarn",
 		})
 	end
 

@@ -194,7 +194,7 @@ function M.open()
 		table.insert(lines, line)
 		table.insert(highlights, {
 			-- line = i - 1,
-			line = i,
+			line = i + 1,
 			key_start = #prefix,
 			key_end = #prefix + #key_part,
 			desc_start = #prefix + #key_part + #sep,

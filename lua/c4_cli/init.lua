@@ -193,7 +193,7 @@ function M.open()
 
 	-- Test highlight
 	local ns = vim.api.nvim_create_namespace("simple_highlight")
-	vim.api.nvim_buf_set_lines(0, 0, -1, false, { "Hello World" })
+	vim.api.nvim_buf_set_lines(temp_buf, 0, -1, false, { "Hello World" })
 	vim.api.nvim_buf_set_extmark(0, ns, 0, 6, {
 		end_col = 11,
 		hl_group = "Title",

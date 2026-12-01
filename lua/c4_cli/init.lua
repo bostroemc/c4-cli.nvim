@@ -266,6 +266,22 @@ function M.open()
 	end
 	vim.keymap.set("n", "q", close_fn, opts)
 	vim.keymap.set("n", "<Esc>", close_fn, opts)
+
+	vim.keymap.set("n", "<CR>", function()
+		-- 1. Get the current line number (1-indexed) and text
+		local row = vim.api.nvim_win_get_cursor(win)[1]
+		local line = vim.api.nvim_buf_get_lines(temp_buf, row - 1, row, false)[1]
+
+		-- 2. Close the floating window before running the action
+		if vim.api.nvim_win_is_valid(win) then
+			vim.api.nvim_win_close(win, true)
+		end
+
+		-- 3. Trigger your action based on the row or text
+		if line then
+			vim.notify("Selected line " .. row .. ": " .. line)
+		end
+	end, { buffer = temp_buf, silent = true, nowait = true })
 end
 
 -- local function handle_c4_output(output_lines)
@@ -398,21 +414,5 @@ vim.api.nvim_create_autocmd("BufWinLeave", {
 -- end
 --
 --
-
-vim.keymap.set("n", "<CR>", function()
-	-- 1. Get the current line number (1-indexed) and text
-	local row = vim.api.nvim_win_get_cursor(win)[1]
-	local line = vim.api.nvim_buf_get_lines(temp_buf, row - 1, row, false)[1]
-
-	-- 2. Close the floating window before running the action
-	if vim.api.nvim_win_is_valid(win) then
-		vim.api.nvim_win_close(win, true)
-	end
-
-	-- 3. Trigger your action based on the row or text
-	if line then
-		vim.notify("Selected line " .. row .. ": " .. line)
-	end
-end, { buffer = temp_buf, silent = true, nowait = true })
 
 return M

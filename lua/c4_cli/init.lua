@@ -174,15 +174,12 @@ function M.open()
 	vim.bo[temp_buf].buftype = "nofile"
 	vim.bo[temp_buf].bufhidden = "wipe"
 	vim.bo[temp_buf].swapfile = false
-	vim.bo[temp_buf].filetype = "CODEYS 4 c4-cli"
+	vim.bo[temp_buf].filetype = "c4-cli"
 
-	local lines = { " CODESYS 4 ", "" }
-	-- local lines = {}
+	local lines = {}
 	local highlights = {}
 	local ns = vim.api.nvim_create_namespace("c4_cli_highlight")
-
-	local max_width = #lines[1]
-	-- local max_width = 0
+	local max_width = 0
 
 	for i, item in ipairs(actions) do
 		local prefix = " "
@@ -193,10 +190,7 @@ function M.open()
 		-- local line = string.format("  [%s]  %s", item.key, item.desc)
 		table.insert(lines, line)
 		table.insert(highlights, {
-			-- line = i - 1,
-			line = i + 1,
-			key_start = #prefix,
-			key_end = #prefix + #key_part,
+			line = i - 1,
 			sep_start = #prefix + #key_part,
 			sep_end = #prefix + #key_part + #sep,
 			desc_start = #prefix + #key_part + #sep,
@@ -207,13 +201,10 @@ function M.open()
 		end
 	end
 	table.insert(lines, "")
-	table.insert(lines, "  [q] Close")
+	table.insert(lines, "    󱊷 Close")
 
 	vim.api.nvim_buf_set_lines(temp_buf, 0, -1, false, lines)
 	for _, hl in ipairs(highlights) do
-		-- vim.api.nvim_buf_set_extmark(temp_buf, ns, hl.line, hl.key_start, { end_col = hl.key_end,
-		-- 	hl_group = "Special",
-		-- })
 		vim.api.nvim_buf_set_extmark(temp_buf, ns, hl.line, hl.sep_start, {
 			end_col = hl.sep_end,
 			hl_group = "Comment",
@@ -224,21 +215,12 @@ function M.open()
 		})
 	end
 
-	-- Test highlight
-	-- local ns = vim.api.nvim_create_namespace("simple_highlight")
-	-- vim.api.nvim_buf_set_lines(temp_buf, 0, -1, false, { "Hello World" })
-	-- vim.api.nvim_buf_set_extmark(temp_buf, ns, 0, 6, {
-	-- 	end_col = 11,
-	-- 	hl_group = "Title",
-	-- })
-	-- Test highlight end
-
 	vim.bo[temp_buf].modifiable = false
 
 	-- 3. Configure and open the floating window
 	local width = max_width + 4
 	local height = #lines
-	local win = vim.api.nvim_open_win(temp_buf, false, {
+	local win = vim.api.nvim_open_win(temp_buf, true, {
 		relative = "editor",
 		width = width,
 		height = height,
@@ -246,9 +228,8 @@ function M.open()
 		col = math.floor((vim.o.columns - width) / 2),
 		style = "minimal",
 		border = "rounded",
-		title = " c4-cli ",
+		title = "CODESYS 4 c4-cli ",
 		title_pos = "center",
-		focusable = false,
 	})
 
 	local opts = { buffer = temp_buf, silent = true, nowait = true }
@@ -265,7 +246,7 @@ function M.open()
 			vim.api.nvim_win_close(win, true)
 		end
 	end
-	vim.keymap.set("n", "q", close_fn, opts)
+
 	vim.keymap.set("n", "<Esc>", close_fn, opts)
 end
 

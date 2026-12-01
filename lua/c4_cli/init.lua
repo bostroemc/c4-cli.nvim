@@ -187,14 +187,14 @@ function M.open()
 		end
 	end
 	table.insert(lines, "")
-	table.insert(lines, "  [q/Esc] Close")
+	table.insert(lines, "  [q] Close")
 
 	vim.api.nvim_buf_set_lines(temp_buf, 0, -1, false, lines)
 
 	-- Test highlight
 	local ns = vim.api.nvim_create_namespace("simple_highlight")
 	vim.api.nvim_buf_set_lines(temp_buf, 0, -1, false, { "Hello World" })
-	vim.api.nvim_buf_set_extmark(0, ns, 0, 6, {
+	vim.api.nvim_buf_set_extmark(temp_buf, ns, 0, 6, {
 		end_col = 11,
 		hl_group = "Title",
 	})

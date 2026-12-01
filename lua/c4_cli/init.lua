@@ -176,13 +176,13 @@ function M.open()
 	vim.bo[temp_buf].swapfile = false
 	vim.bo[temp_buf].filetype = "c4-cli"
 
-	-- local lines = { " CODESYS 4 Actions ", "" }
-	local lines = {}
+	local lines = { " CODESYS 4 Actions ", "" }
+	-- local lines = {}
 	local highlights = {}
 	local ns = vim.api.nvim_create_namespace("c4_cli_highlight")
 
-	-- local max_width = #lines[1]
-	local max_width = 0
+	local max_width = #lines[1]
+	-- local max_width = 0
 
 	for i, item in ipairs(actions) do
 		local prefix = " "
@@ -193,8 +193,8 @@ function M.open()
 		-- local line = string.format("  [%s]  %s", item.key, item.desc)
 		table.insert(lines, line)
 		table.insert(highlights, {
-			line = i - 1,
-			-- line = i,
+			-- line = i - 1,
+			line = i,
 			key_start = #prefix,
 			key_end = #prefix + #key_part,
 			desc_start = #prefix + #key_part + #sep,

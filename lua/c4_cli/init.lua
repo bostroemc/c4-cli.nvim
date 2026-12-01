@@ -18,9 +18,7 @@ if not lib_path then
 	vim.notify("No .fbslib directory found", vim.log.levels.ERROR)
 	-- return
 end
--- vim.notify(lib_path)
 
--- c4-cli menu/shortcuts   See https://content.helpme-codesys.com/en/CODESYS%204/_c4_commandline_c4_cli_library.html
 local actions = {
 	{ key = "c", desc = "Bootapp: Compile", cmd = "c4-cli bootapp compile" },
 	{
@@ -33,17 +31,12 @@ local actions = {
 		desc = "Library: Save Compiled with documentation",
 		cmd = "c4-cli library save-compiled --project . ./build/ --include-libdoc ./doc.lmd --overwrite",
 	},
-	-- { key = "p", desc = "Library: Pack Source", cmd = "c4-cli library pack " .. lib_path .. " ./build " },
 	{ key = "p", desc = "Library: Pack Source", cmd = "c4-cli library pack ../build/ --project . --overwrite" },
-	-- { key = "r", desc = "Dependencies: Restore", cmd = "c4-cli library restore" },
 	{
 		key = "i",
 		desc = "Library: Install",
-		-- cmd = "c4-cli library install ./build/ --recursive --repository C:\\Users\\cpbos\\AppData\\Local\\CODESYS-4\\managed-libraries --overwrite",
 		cmd = "c4-cli library install ./build/ --recursive --repository %LOCALAPPDATA%\\CODESYS-4\\managed-libraries --overwrite",
 	},
-	-- { key = "k", desc = "Dependencies: Check", cmd = "c4-cli library check" },
-	-- { key = "x", desc = "Controller: Reset", cmd = "c4-cli reset" },
 	{ key = "l", desc = "Library: List references", cmd = "c4-cli library list" },
 	{ key = "v", desc = "Version", cmd = "c4-cli version --verbose " },
 	{ key = "a", desc = "About", cmd = "c4-cli about " },
@@ -112,19 +105,6 @@ local function parse(lines)
 		vim.cmd("cc 1")
 	end
 end
-
--- local function close_existing_c4_term()
--- 	-- 1. Close the Quickfix window and empty the old error list
--- 	vim.cmd("cclose")
--- 	vim.fn.setqflist({}, "r")
---
--- 	-- 2. Wipe any existing CODESYS terminal buffer
--- 	for _, buf in ipairs(vim.api.nvim_list_bufs()) do
--- 		if vim.api.nvim_buf_is_valid(buf) and vim.b[buf].is_c4_term then
--- 			vim.api.nvim_buf_delete(buf, { force = true })
--- 		end
--- 	end
--- end
 
 local function close_existing_c4_term()
 	-- 1. Close the Quickfix window and free the entire Quickfix stack
@@ -228,7 +208,7 @@ function M.open()
 		col = math.floor((vim.o.columns - width) / 2),
 		style = "minimal",
 		border = "rounded",
-		title = "CODESYS 4 c4-cli ",
+		title = "CODESYS c4-cli",
 		title_pos = "center",
 	})
 
@@ -249,51 +229,6 @@ function M.open()
 
 	vim.keymap.set("n", "<Esc>", close_fn, opts)
 end
-
--- local function handle_c4_output(output_lines)
--- 	local qf_items = {}
---
--- 	for _, line in ipairs(output_lines) do
--- 		-- Adjust this Lua pattern to match your exact c4-cli compiler output
--- 		-- Example match: "src/PLC_PRG.st(14,5): Error C0046: Identifier 'x' not defined"
--- 		local file, lnum, col, err_type, msg = line:match("^(.-)%((%d+),(%d+)%):%s*(%a+)%s*(.+)$")
---
--- 		if file and lnum then
--- 			table.insert(qf_items, {
--- 				filename = file,
--- 				lnum = tonumber(lnum),
--- 				col = tonumber(col) or 1,
--- 				text = msg,
--- 				type = (err_type == "Error" or err_type == "FatalError") and "E" or "W",
--- 			})
--- 		end
--- 	end
---
--- 	-- Populate the quickfix list and jump to the first error
--- 	vim.fn.setqflist({}, "r", {
--- 		title = "CODESYS 4 Build",
--- 		items = qf_items,
--- 	})
---
--- 	if #qf_items > 0 then
--- 		vim.cmd("copen") -- Opens the quickfix window
--- 		vim.cmd("cc 1") -- Jumps immediately to the first error buffer & line
--- 	end
--- end
-
--- local function compile_codesys()
--- 	-- Replace arguments with your specific c4-cli bootapp/library compile flags
--- 	vim.system({ "c4-cli", "bootapp", "compile" }, { text = true }, function(obj)
--- 		local raw = (obj.stdout or "") .. "\n" .. (obj.stderr or "")
--- 		local lines = vim.split(raw, "\n", { trimempty = true })
---
--- 		vim.schedule(function()
--- 			handle_c4_output(lines)
--- 		end)
--- 	end)
--- end
-
--- TEST CODE BELOW --------------------------------------------------------------------------
 
 local function has_active_buffers()
 	for _, buf in ipairs(vim.api.nvim_list_bufs()) do
@@ -329,56 +264,5 @@ vim.api.nvim_create_autocmd("BufWinLeave", {
 		pcall(vim.keymap.del, "n", "<leader>k")
 	end,
 })
-
--- function M.attach(bufnr)
--- 	-- 1. Store buffer-local state (automatically destroyed when buffer wipes out)
--- 	vim.b[bufnr].c4_cli_state = {
--- 		attached = true,
--- 	}
---
--- 	-- 2. Buffer-local keymap (require 'menu' INSIDE callback for on-demand loading)
--- 	vim.keymap.set("n", "<leader>m", function()
--- 		require("your_plugin.menu").toggle()
--- 	end, {
--- 		buffer = bufnr,
--- 		silent = true,
--- 		desc = "Toggle ST Plugin Menu",
--- 	})
---
--- 	-- 3. Buffer-local user command
--- 	vim.api.nvim_buf_create_user_command(bufnr, "StMenu", function()
--- 		require("your_plugin.menu").toggle()
--- 	end, { desc = "Toggle ST Plugin Menu" })
---
--- 	-- 4. Buffer-local cleanup hook when this buffer unloads/wipes out
--- 	local group = vim.api.nvim_create_augroup("YourPluginBuf_" .. bufnr, { clear = true })
--- 	vim.api.nvim_create_autocmd({ "BufWipeout", "BufUnload" }, {
--- 		group = group,
--- 		buffer = bufnr,
--- 		callback = function()
--- 			M.detach(bufnr)
--- 		end,
--- 	})
--- end
---
--- function M.detach(bufnr)
--- 	if vim.api.nvim_buf_is_valid(bufnr) then
--- 		vim.b[bufnr].c4_cli_state = nil
--- 		pcall(vim.keymap.del, "n", "<leader>k", { buffer = bufnr })
--- 		pcall(vim.api.nvim_buf_del_user_command, bufnr, "c4-menu")
--- 	end
---
--- 	-- Wait one tick so Neovim finishes removing the closing buffer from the list
--- 	vim.schedule(function()
--- 		if not has_active_buffers() then
--- 			-- Only load/call menu cleanup if the menu module was actually loaded
--- 			if package.loaded["c4_cli"] then
--- 				-- require("c4_cli").close()
--- 			end
--- 		end
--- 	end)
--- end
---
---
 
 return M

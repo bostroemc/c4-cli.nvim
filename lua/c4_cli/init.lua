@@ -174,7 +174,7 @@ function M.open()
 	vim.bo[temp_buf].buftype = "nofile"
 	vim.bo[temp_buf].bufhidden = "wipe"
 	vim.bo[temp_buf].swapfile = false
-	vim.bo[temp_buf].filetype = "c4-cli"
+	vim.bo[temp_buf].filetype = "CODEYS 4 c4-cli"
 
 	local lines = { " CODESYS 4 ", "" }
 	-- local lines = {}

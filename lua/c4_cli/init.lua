@@ -177,7 +177,7 @@ function M.open()
 	vim.bo[temp_buf].filetype = "c4-cli"
 
 	local lines = { " CODESYS 4 Actions ", "" }
-	local lines = {}
+	-- local lines = {}
 	local highlights = {}
 	local ns = vim.api.nvim_create_namespace("c4_cli_highlight")
 

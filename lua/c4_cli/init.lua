@@ -206,11 +206,11 @@ function M.open()
 
 	vim.api.nvim_buf_set_lines(temp_buf, 0, -1, false, lines)
 	for _, hl in ipairs(highlights) do
-		vim.api.nvim_buf_set_extmark(buf, ns, hl.line, hl.key_start, {
+		vim.api.nvim_buf_set_extmark(temp_buf, ns, hl.line, hl.key_start, {
 			end_col = hl.key_end,
 			hl_group = "Special",
 		})
-		vim.api.nvim_buf_set_extmark(buf, ns, hl.line, hl.desc_start, {
+		vim.api.nvim_buf_set_extmark(temp_buf, ns, hl.line, hl.desc_start, {
 			end_col = #lines[hl.line + 1],
 			hl_group = "Normal",
 		})

@@ -201,8 +201,8 @@ function M.open()
 			max_width = #line
 		end
 	end
-	table.insert(lines, "")
-	table.insert(lines, "  [q] Close")
+	-- table.insert(lines, "")
+	-- table.insert(lines, "  [q] Close")
 
 	vim.api.nvim_buf_set_lines(temp_buf, 0, -1, false, lines)
 	for _, hl in ipairs(highlights) do

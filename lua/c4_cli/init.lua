@@ -176,7 +176,8 @@ function M.open()
 	vim.bo[temp_buf].swapfile = false
 	vim.bo[temp_buf].filetype = "c4-menu"
 
-	local lines = { " CODESYS 4 Actions ", "" }
+	-- local lines = { " CODESYS 4 Actions ", "" }
+	local lines = {}
 	local highlights = {}
 	local ns = vim.api.nvim_create_namespace("c4_cli_highlight")
 
@@ -207,13 +208,13 @@ function M.open()
 	vim.api.nvim_buf_set_lines(temp_buf, 0, -1, false, lines)
 	for _, hl in ipairs(highlights) do
 		vim.api.nvim_buf_set_extmark(temp_buf, ns, hl.line, hl.key_start, {
-			end_col = hl.key_start + 1,
+			end_col = hl.key_end,
 			hl_group = "Special",
 		})
-		-- vim.api.nvim_buf_set_extmark(temp_buf, ns, hl.line, hl.desc_start, {
-		-- 	end_col = #lines[hl.line + 1],
-		-- 	hl_group = "Normal",
-		-- })
+		vim.api.nvim_buf_set_extmark(temp_buf, ns, hl.line, hl.desc_start, {
+			end_col = #lines[hl.line + 1],
+			hl_group = "Normal",
+		})
 	end
 
 	-- Test highlight

@@ -238,7 +238,7 @@ function M.open()
 	-- 3. Configure and open the floating window
 	local width = max_width + 4
 	local height = #lines
-	local win = vim.api.nvim_open_win(temp_buf, true, {
+	local win = vim.api.nvim_open_win(temp_buf, false, {
 		relative = "editor",
 		width = width,
 		height = height,
